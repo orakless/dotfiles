@@ -1,0 +1,11 @@
+max-history=10
+
+font=Adwaita Sans 12px
+
+background-color=#000000
+text-color=#FFFFFF
+border-size=2
+border-color=#0000FF22
+padding=12
+margin=8
+border-radius=8

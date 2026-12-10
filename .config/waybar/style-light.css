@@ -1,0 +1,217 @@
+@define-color background white; 
+@define-color background_hover #AAAAFF;
+@define-color border white;
+@define-color accent_background blue;
+@define-color accent_foreground white;
+@define-color foreground black;
+@define-color special_foreground black;
+@define-color success_background #2ec27e;
+@define-color warning_background #e5a50a;
+@define-color warning_foreground rgba(0, 0, 0, 0.8);
+@define-color delimiter_color rgba(0,0,0,0.24);
+@define-color delimiter_accent rgba(0,0,255,0.24);
+
+* {
+    /* `otf-font-awesome` is required to be installed for icons */
+    font-family: FontAwesome, Adwaita Sans, sans-serif;
+}
+
+window#waybar {
+    background: transparent;
+    color: @foreground;
+    transition-property: background-color;
+    transition-duration: .5s;
+}
+
+window#waybar.hidden {
+    opacity: 0.2;
+}
+
+/* you can set a style on hover for any module like this */
+#pulseaudio:hover {
+    background: @background_hover;
+}
+
+#workspaces {
+    border-radius: 0px;
+    background: transparent;
+    color: @foreground;
+    font-size: 20px;
+}
+
+#workspaces button {
+    background: @background;
+    font-family: "Fira Code", monospace;
+    color: @foreground;
+    border-radius: 0px;
+    padding: 0 10px;
+    margin-right: 8px;
+    border: 1px solid @delimiter_color;
+}
+
+#workspaces button.empty {
+    background: rgba(255, 255, 255, 0.5);
+}
+
+#workspaces button.active {
+    background: @accent_background;
+    color: @accent_foreground;
+    border: 1px solid @delimiter_accent;
+}
+
+#workspaces button.urgent {
+    background: @warning_background;
+    color: @warning_foreground;  
+}
+
+#workspaces button:hover {
+    box-shadow: none;
+    font-weight: normal;
+}
+
+#clock,
+#battery,
+#cpu,
+#memory,
+#disk,
+#temperature,
+#backlight,
+#internet,
+#pulseaudio,
+#wireplumber,
+#custom-media,
+#tray,
+#mode,
+#idle_inhibitor,
+#scratchpad,
+#power-profiles-daemon
+{
+    border: 1px solid @delimiter_color;
+    border-radius: 0px;
+    background: @background;
+    color: @foreground;
+    font-size: 14px; 
+}
+
+#clock,
+#battery,
+#cpu,
+#memory,
+#disk,
+#temperature,
+#backlight,
+#pulseaudio,
+#wireplumber,
+#custom-media,
+#tray,
+#mode,
+#idle_inhibitor,
+#scratchpad,
+#power-profiles-daemon {
+    padding: 0 16px;
+}
+
+#power-profiles-daemon {
+  font-size: 18px;
+}
+
+#internet {
+  padding: 4px;
+}
+
+#custom-mullvad, #network {
+  padding: 4px 8px;
+  border-radius: 0px;
+}
+
+#custom-mullvad {
+  margin-left: 4px;
+}
+
+#mpris-widget {
+    border: 1px solid @delimiter_color;
+    padding: 1px 16px 1px 6px;
+    background: @background;
+    color: @foreground;
+    border-radius: 0px;
+    margin: 0 0 0 0;
+    font-size: 12px;
+}
+
+#image {
+  margin-right: 16px;
+  border-radius: 0px;
+}
+
+#name, #track {
+    border: none;
+    padding-left: 16px;
+}
+
+#network,
+#tray,
+#clock, 
+#pulseaudio,
+#wireplumber,
+#battery, 
+#workspaces button,
+#custom-mullvad,
+#mpris-widget {
+    transition: all 0.25s;
+}
+
+#network:hover,
+#clock:hover, 
+#pulseaudio:hover,
+#wireplumber:hover,
+#battery:hover, 
+#workspaces button:hover:not(.active),
+#custom-mullvad:hover,
+#power-profiles-daemon:hover,
+#mpris-widget:hover
+{
+  background: @background_hover;
+}
+
+/* If workspaces is the leftmost module, omit left margin */
+.modules-left > widget:first-child > #workspaces {
+    margin-left: 0;
+}
+
+/* If workspaces is the rightmost module, omit right margin */
+.modules-right > widget:last-child > #workspaces {
+    margin-right: 0;
+}
+
+#battery.charging, #battery.plugged {
+    color: @special_foreground;
+    background-color: @success_background;
+}
+
+@keyframes blink {
+    to {
+        background-color: #ffffff;
+        color: #000000;
+    }
+}
+
+/* Using steps() instead of linear as a timing function to limit cpu usage */
+#battery.critical:not(.charging) {
+    background-color: @warning_background;
+    color: @warning_foreground;
+    animation-name: blink;
+    animation-duration: 0.5s;
+    animation-timing-function: steps(12);
+    animation-iteration-count: infinite;
+    animation-direction: alternate;
+}
+#tray > .passive {
+    -gtk-icon-effect: dim;
+}
+
+#tray > .needs-attention {
+    -gtk-icon-effect: highlight;
+    background: @warning_background;
+    color: @special_foreground;
+}
+

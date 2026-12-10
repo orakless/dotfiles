@@ -1,0 +1,24 @@
+workspace "settings" {
+
+    layout {
+        gaps 8
+        default-column-width { proportion 1.0; }
+
+        struts {
+            left 128
+            right 128
+            top 64
+            bottom 64
+        }
+    }
+}
+
+window-rule {
+    match   title="settings"
+    open-on-workspace "settings"
+}
+
+window-rule {
+    match   title="kew"
+    open-on-workspace "settings"
+}

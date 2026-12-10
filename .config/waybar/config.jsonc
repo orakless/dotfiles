@@ -1,0 +1,168 @@
+// -*- mode: jsonc -*-
+{
+  "height": 40, // Waybar height (to be removed for auto height)
+  "margin": "8px 8px 0px 8px",
+  // "width": 1280, // Waybar width
+  "spacing": 8, // Gaps between modules (4px)
+  // Choose the order of the modules,
+  "reload_style_on_change": true,
+  "layer": "top",
+  "modules-left": [
+    "power-profiles-daemon",
+    "clock",
+    "hyprland/workspaces",
+    "custom/media"
+  ],
+  "modules-center": [],
+  "modules-right": [
+    "group/mpris-widget",
+    "pulseaudio#audio",
+    "group/internet",
+    "temperature",
+    "battery",
+    "tray",
+  ],
+  "tray": {
+    // "icon-size": 21,
+    "spacing": 10
+  },
+  "group/mpris-widget": {
+    "orientation": "horizontal",
+    "modules": [
+      "image",
+      "group/mpris-metadata"
+    ],
+    "on-scroll-up": "playerctl -p kew volume 0.01+",
+    "on-scroll-down": "playerctl -p kew volume 0.01-"
+  },
+  "image": {
+    "exec": "/usr/local/bin/kew-album-art",
+    "size": 32,
+    "interval": 5,
+    "on-click": "hyprctl --instance 0 dispatch workspace special:music",
+  },
+  "group/mpris-metadata": {
+    "orientation": "vertical",
+    "modules": [
+      "mpris#name",
+      "mpris#track"
+    ]
+  },
+  "mpris#name": {
+    "player": "kew",
+    "interval": 1,
+    "format": "{album} - {title}",
+    "format-stopped": "No track playing",
+    "on-scroll-up": "playerctl -p kew volume 0.05+",
+    "on-scroll-down": "playerctl -p kew volume 0.05-"
+  },
+  "mpris#track": {
+    "player": "kew",
+    "interval": 1,
+    "format": "{position}/{length}",
+    "format-paused": "{position}/{length} (paused)"
+  },
+  "clock": {
+    // "timezone": "America/New_York",
+    "tooltip-format": "<big>{:%Y %B}</big>\n<tt><small>{calendar}</small></tt>",
+    "format-alt": "{:%Y-%m-%d}"
+  },
+  "temperature": {
+    // "thermal-zone": 2,
+    // "hwmon-path": "/sys/class/hwmon/hwmon2/temp1_input",
+    "critical-threshold": 80,
+    // "format-critical": "{temperatureC}°C {icon}",
+    "format": "{temperatureC}°C {icon}",
+    "format-icons": [
+      "",
+      "",
+      ""
+    ]
+  },
+  "battery": {
+    "states": {
+      "warning": 30,
+      "critical": 15
+    },
+    "format": "{capacity}% {icon}",
+    "format-full": "{capacity}% {icon}",
+    "format-charging": "{capacity}% ",
+    "format-plugged": "{capacity}% ",
+    "format-alt": "{time} {icon}",
+    "format-icons": [
+      "",
+      "",
+      "",
+      "",
+      ""
+    ]
+  },
+  "power-profiles-daemon": {
+    "format": "{icon}",
+    "tooltip-format": "Power profile: {profile}\nDriver: {driver}",
+    "tooltip": true,
+    "format-icons": {
+      "default": "",
+      "performance": "",
+      "balanced": "",
+      "power-saver": ""
+    }
+  },
+  "pulseaudio#audio": {
+    "format": "{volume}% {icon}",
+    "format-bluetooth": "{volume}% {icon} {format_source}",
+    "format-bluetooth-muted": " {icon} {format_source}",
+    "format-muted": " {format_source}",
+    "format-icons": {
+      "headphone": "",
+      "hands-free": "",
+      "headset": "",
+      "phone": "",
+      "portable": "",
+      "car": "",
+      "default": [
+        "",
+        "",
+        ""
+      ]
+    },
+    "on-click": "pavucontrol"
+  },
+  "pulseaudio#micro": {
+    "format": "{format_source}",
+    "format-source": "",
+    "format-source-muted": "",
+    "on-click": "pactl set-source-mute alsa_input.usb-SteelSeries_Arctis_7P_-00.mono-fallback toggle"
+  },
+  "group/internet": {
+    "orientation": "horizontal",
+    "drawer": {
+      "transition-duration": 500,
+      "transition-left-to-right": true
+    },
+    "modules": [
+      "network",
+      "custom/mullvad"
+    ]
+  },
+  "network": {
+    // "interface": "wlp2*", // (Optional) To force the use of this interface
+    "format-wifi": "{essid} ({signalStrength}%) ",
+    "format-ethernet": "{ipaddr}/{cidr} ",
+    "tooltip-format": "{ifname} via {gwaddr} ",
+    "format-linked": "{ifname} (No IP) ",
+    "format-disconnected": "Disconnected ⚠",
+    "format-alt": "{ifname}: {ipaddr}/{cidr}",
+  },
+  "custom/mullvad": {
+    "exec": "/home/evag/Projects/waybar-mullvad/mullvad",
+    "return-type": "json",
+    "interval": 2,
+    "on-click": "/home/evag/Projects/waybar-mullvad/connect",
+    "on-click-middle": "/bin/mullvad-vpn",
+    "on-click-right": "/bin/mullvad disconnect"
+  },
+  "hyprland/workspaces": {
+    "active-only": false,
+  }
+}

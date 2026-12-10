@@ -1,0 +1,16 @@
+input {
+    keyboard {
+        xkb {
+            layout "fr"
+        }
+        repeat-delay 400
+        repeat-rate 40
+        numlock
+    }
+
+    touchpad {
+        tap
+        dwtp
+        drag-lock
+    }
+}

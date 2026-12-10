@@ -1,0 +1,19 @@
+binds {
+    // Windows & columns focus
+    Mod+Right           { focus-column-right; }
+    Mod+Left            { focus-column-left; }
+    Mod+Up              { focus-window-up; }
+    Mod+Down            { focus-window-down; }
+    Mod+Prior           { focus-column-first; }
+    Mod+Next            { focus-column-last; }
+
+    // Windows & columns movement
+    Mod+Shift+Right     { move-column-right; }
+    Mod+Shift+Left      { move-column-left; }
+    Mod+Shift+Up        { move-window-up; }
+    Mod+Shift+Down      { move-window-down; }
+
+    // Workspace management
+    Mod+Tab             { focus-workspace-down; }
+    Mod+Shift+Tab       { focus-workspace-up; }
+}

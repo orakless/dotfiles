@@ -1,0 +1,4 @@
+output "Lenovo Group Limited 0x403D Unknown" {
+    mode "1920x1200@60.00"
+    scale 1
+}

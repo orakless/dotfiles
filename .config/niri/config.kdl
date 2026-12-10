@@ -1,0 +1,8 @@
+include "config.d/autostart.kdl"
+include "config.d/wallpaper.kdl"
+include "config.d/workspaces.d/workspaces.kdl"
+include "config.d/input.kdl"
+include "config.d/output.kdl"
+include "config.d/binds.d/binds.kdl"
+include "config.d/misc.kdl"
+include "config.d/events.d/events.kdl"

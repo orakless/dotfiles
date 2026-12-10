@@ -1,0 +1,13 @@
+binds {
+    Mod+Return  repeat=false    { spawn "kitty"; }
+    Mod+D       repeat=false    { spawn "fuzzel"; }
+    Mod+E       repeat=false    { quit; }
+    XF86Favorites               { toggle-overview; }
+
+}
+
+include "window.kdl"
+include "mode.kdl"
+include "screenshot.kdl"
+include "media.kdl"
+include "movement.kdl"

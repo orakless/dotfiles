@@ -1,0 +1,3 @@
+binds {
+    Print { screenshot show-pointer=false; }
+}

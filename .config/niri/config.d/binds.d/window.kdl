@@ -1,0 +1,11 @@
+binds {
+    Mod+Shift+A         { close-window; }
+
+    Mod+Z               { toggle-column-tabbed-display; }
+    Mod+F               { maximize-column; }
+    Mod+Shift+F         { fullscreen-window; }
+    Mod+Alt+Right       { consume-window-into-column; }
+    Mod+Alt+Left        { expel-window-from-column;}
+
+    Mod+S               { focus-workspace "settings"; }
+}

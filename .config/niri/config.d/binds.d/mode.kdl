@@ -1,0 +1,5 @@
+binds {
+    Mod+Space       { toggle-window-floating; }
+    Mod+Shift+Space { switch-focus-between-floating-and-tiling; }
+    Mod+L           { spawn "hyprlock"; }
+}
