@@ -1,0 +1,5 @@
+binds {
+    Mod+ampersand   { move-workspace-up; }
+    Mod+eacute      { move-workspace-down; }
+}
+

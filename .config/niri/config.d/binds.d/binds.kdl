@@ -3,9 +3,9 @@ binds {
     Mod+D       repeat=false    { spawn "fuzzel"; }
     Mod+E       repeat=false    { quit; }
     XF86Favorites               { toggle-overview; }
-
 }
 
+include "workspace.kdl"
 include "window.kdl"
 include "mode.kdl"
 include "screenshot.kdl"
