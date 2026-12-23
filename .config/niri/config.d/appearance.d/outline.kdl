@@ -1,0 +1,17 @@
+// manages everything that outlines a window
+// eg. focus-ring, border, ...
+
+layout {
+    focus-ring {
+        on
+        width 2
+    }
+    border {
+        on
+        width 2
+    }
+}
+
+window-rule {
+    draw-border-with-background false 
+}
