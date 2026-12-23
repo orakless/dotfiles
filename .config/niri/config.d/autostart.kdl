@@ -9,3 +9,10 @@ spawn-at-startup "/bin/gammastep-indicator"
 spawn-at-startup "/usr/bin/discord"
 spawn-at-startup "/usr/bin/signal-desktop" "--password-store=kwallet6"
 spawn-at-startup "/usr/bin/evolution"
+// idk how to use $HOME in it
+spawn-at-startup "/usr/bin/kitty" "--hold" "/home/evag/.local/bin/tui-settings"
+
+// disable hotkey overlay at startup
+hotkey-overlay {
+    skip-at-startup
+}
