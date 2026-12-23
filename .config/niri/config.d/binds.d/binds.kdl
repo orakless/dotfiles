@@ -5,6 +5,7 @@ binds {
     XF86Favorites               { toggle-overview; }
 }
 
+include "sizing.kdl"
 include "workspace.kdl"
 include "window.kdl"
 include "mode.kdl"
