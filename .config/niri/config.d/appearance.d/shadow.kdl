@@ -1,0 +1,8 @@
+layout {
+    shadow {
+        on
+        softness 10
+        spread 1
+        color "#0004"
+    }
+}

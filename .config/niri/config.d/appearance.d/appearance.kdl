@@ -1,0 +1,8 @@
+include "overview.kdl"
+include "gaps.kdl"
+include "outline.kdl"
+include "shadow.kdl"
+
+layout {
+    always-center-single-column
+}

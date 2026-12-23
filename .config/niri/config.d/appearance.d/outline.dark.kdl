@@ -1,0 +1,22 @@
+// manages everything that outlines a window
+// eg. focus-ring, border, ...
+
+layout {
+    focus-ring {
+        on
+        active-gradient from="#200000" to="#700000"
+        inactive-color  "#000000"
+        width 2
+    }
+    border {
+        on
+        width 2
+        active-gradient from="#200000" to="#700000"
+        inactive-color  "#000000"
+        urgent-color    "#ff0000"
+    }
+}
+
+window-rule {
+    draw-border-with-background false 
+}

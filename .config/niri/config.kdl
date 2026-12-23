@@ -1,3 +1,4 @@
+include "config.d/appearance.d/appearance.kdl"
 include "config.d/autostart.kdl"
 include "config.d/wallpaper.kdl"
 include "config.d/workspaces.d/workspaces.kdl"
