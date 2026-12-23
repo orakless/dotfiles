@@ -1,0 +1,17 @@
+layout {
+    tab-indicator {
+        active-gradient     from="#200000" to="#700000" relative-to="workspace-view"
+        inactive-gradient   from="#100000" to="#400000" relative-to="workspace-view"
+    }
+
+    focus-ring {
+        active-gradient from="#200000" to="#700000" relative-to="workspace-view"
+        inactive-gradient   from="#100000" to="#400000" relative-to="workspace-view"
+    }
+
+    border {
+        active-gradient from="#200000" to="#700000" relative-to="workspace-view"
+        inactive-gradient   from="#100000" to="#400000" relative-to="workspace-view"
+        urgent-color    "#ff0000"
+    }
+}

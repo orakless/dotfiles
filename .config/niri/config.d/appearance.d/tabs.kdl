@@ -1,0 +1,11 @@
+layout {
+    tab-indicator {
+        on
+        gap 1
+        width 16
+        place-within-column
+        position "left"
+        gaps-between-tabs 16
+        length total-proportion=0.75
+    }
+}

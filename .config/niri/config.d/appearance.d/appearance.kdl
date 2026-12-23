@@ -1,7 +1,9 @@
+include "tabs.kdl"
 include "overview.kdl"
 include "gaps.kdl"
 include "outline.kdl"
 include "shadow.kdl"
+include "theme.kdl"
 
 layout {
     always-center-single-column
