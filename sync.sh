@@ -1,11 +1,16 @@
 #!/bin/bash
 
-/bin/rsync $HOME/.config/niri               -r --progress   .config
+COPY_CMD="/bin/rsync"
+DIR_OPT="-r"
+FIL_OPT=""
+GEN_OPT="--progress"
 
-/bin/rsync $HOME/.config/waybar             -r --progress   .config
+$COPY_CMD $HOME/.config/niri               $DIR_OPT $GEN_OPT   .config
 
-/bin/rsync $HOME/.config/darkman            -r --progress   .config
-/bin/rsync /usr/local/share/dark-mode.d     -r --progress   .config/darkman
-/bin/rsync /usr/local/share/light-mode.d    -r --progress   .config/darkman
+$COPY_CMD $HOME/.config/waybar             $DIR_OPT $GEN_OPT   .config
 
-/bin/rsync $HOME/.config/mako               -r --progress   .config
+$COPY_CMD $HOME/.config/darkman            $DIR_OPT $GEN_OPT   .config
+$COPY_CMD /usr/local/share/dark-mode.d     $DIR_OPT $GEN_OPT   .config/darkman
+$COPY_CMD /usr/local/share/light-mode.d    $DIR_OPT $GEN_OPT   .config/darkman
+
+$COPY_CMD $HOME/.config/mako               $DIR_OPT $GEN_OPT   .config
