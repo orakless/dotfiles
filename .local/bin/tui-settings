@@ -1,0 +1,6 @@
+#!/bin/bash
+ZELLIJ=/bin/zellij
+
+$ZELLIJ k settings
+$ZELLIJ d settings
+$ZELLIJ --layout settings attach --create settings
